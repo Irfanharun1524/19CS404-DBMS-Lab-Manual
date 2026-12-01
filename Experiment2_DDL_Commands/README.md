@@ -105,123 +105,249 @@ CREATE TABLE Table_Name (
 
 **Question 1**
 --
--- Paste Question 1 here
+-- 
+Create a table named Bonuses with the following constraints:
 
-```sql
--- Paste your SQL code below for Question 1
+
+BonusID as INTEGER should be the primary key.
+EmployeeID as INTEGER should be a foreign key referencing Employees(EmployeeID).
+BonusAmount as REAL should be greater than 0.
+BonusDate as DATE.
+Reason as TEXT should not be NULL.
+
+
+
+---SQL
+```
+CREATE TABLE Bonuses (
+    BonusID INTEGER PRIMARY KEY,
+    EmployeeID INTEGER,
+    BonusAmount REAL CHECK (BonusAmount > 0),
+    BonusDate DATE,
+    Reason TEXT NOT NULL,
+    FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
+);
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="1503" height="116" alt="Screenshot 2026-12-01 083526" src="https://github.com/user-attachments/assets/9cf03475-35fe-47d8-b79b-bd4a98dbc926" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+-- 
+Create a table named Employees with the following constraints:
 
-```sql
--- Paste your SQL code below for Question 2
+
+EmployeeID should be the primary key.
+FirstName and LastName should be NOT NULL.
+Email should be unique.
+Salary should be greater than 0.
+DepartmentID should be a foreign key referencing the Departments table.
+
+
+
+---SQL
+```
+CREATE TABLE Employees(
+    EmployeeID INTEGER PRIMARY KEY,
+    FirstName NOT NULL,
+    LastName NOT NULL,
+    Email UNIQUE,
+    Salary INTEGER CHECK (Salary > 0),
+    DepartmentID INTEGER,
+    FOREIGN KEY (DepartmentID) REFERENCES Departments(DepartmentID)
+);
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1140" height="205" alt="Screenshot 2026-12-01 083710" src="https://github.com/user-attachments/assets/2aedfc68-1d09-4094-a34d-4f77926b0fb6" />
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+-- 
+Write a SQL query to add a column named Date_of_birth as Date in the Student_details table
 
-```sql
--- Paste your SQL code below for Question 3
+---SQL
+```
+ALTER TABLE Student_details
+ADD COLUMN Date_of_birth Date;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="1047" height="163" alt="Screenshot 2026-12-01 083817" src="https://github.com/user-attachments/assets/2e3c49ec-f3ed-49a1-ba5a-c883d722a22e" />
 
 **Question 4**
 ---
--- Paste Question 4 here
+-- 
+Insert all students from Archived_students table into the Student_details table.
 
-```sql
--- Paste your SQL code below for Question 4
+
+---SQL
+```
+INSERT INTO Student_details(RollNo,Name,Gender,Subject,MARKS)
+SELECT RollNo, Name, Gender, Subject, MARKS
+FROM Archived_students;
 ```
 
 **Output:**
 
-![Output4](output.png)
+
+<img width="1637" height="208" alt="Screenshot 2026-12-01 083923" src="https://github.com/user-attachments/assets/6b29ff78-eb8f-46f4-9e41-d28ae2a4a93c" />
 
 **Question 5**
 ---
--- Paste Question 5 here
+-- 
+Insert a customer with CustomerID 301, Name Michael Jordan, Address 123 Maple St, City Chicago, and ZipCode 60616 into the Customers table.
 
-```sql
--- Paste your SQL code below for Question 5
+
+---SQL
+```
+INSERT INTO Customers (CustomerID, Name, Address, City, ZipCode) 
+VALUES (301, 'Michael Jordan', '123 Maple St', 'Chicago', '60616');
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="1112" height="93" alt="Screenshot 2026-12-01 084011" src="https://github.com/user-attachments/assets/2aaad7e1-7871-457b-a8aa-46a0b956886f" />
 
 **Question 6**
 ---
--- Paste Question 6 here
+-- 
+Create a table named Orders with the following columns:
 
-```sql
--- Paste your SQL code below for Question 6
+
+OrderID as INTEGER
+OrderDate as TEXT
+CustomerID as INTEGE
+
+
+
+---SQL
+```
+CREATE TABLE Orders(
+    OrderID INTEGER,
+    OrderDate TEXT,
+    CustomerID INTEGER
+);
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="1460" height="238" alt="Screenshot 2026-12-01 084050" src="https://github.com/user-attachments/assets/5fc246ee-5931-4726-90a7-dd2e5d3b07b1" />
 
 **Question 7**
 ---
--- Paste Question 7 here
+-- 
+Insert the following employees into the Employee table:
 
-```sql
--- Paste your SQL code below for Question 7
+
+EmployeeID  Name        Position    Department  Salary
+----------  ----------  ----------  ----------  ----------
+2           John Smith  Developer   IT          75000
+3           Anna Bell   Designer    Marketing   68000
+
+
+
+---SQL
+```
+INSERT INTO Employee (EmployeeID, Name, Position, Department, Salary) 
+VALUES 
+    (2, 'John Smith', 'Developer', 'IT', 75000),
+    (3, 'Anna Bell', 'Designer', 'Marketing', 68000);
+
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="1508" height="217" alt="Screenshot 2026-12-01 084139" src="https://github.com/user-attachments/assets/cbab7ec1-e877-48cd-bbee-b5179350052a" />
 
 **Question 8**
 ---
--- Paste Question 8 here
+-- 
+Create a table named Department with the following constraints:
 
-```sql
--- Paste your SQL code below for Question 8
+
+DepartmentID as INTEGER should be the primary key.
+DepartmentName as TEXT should be unique and not NULL.
+Location as TEXT.
+
+
+
+---SQL
+```
+CREATE TABLE Department(
+    DepartmentID INTEGER PRIMARY KEY,
+    DepartmentName TEXT UNIQUE NOT NULL,
+    Location TEXT
+);
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="1696" height="137" alt="Screenshot 2026-12-01 084227" src="https://github.com/user-attachments/assets/6b590be3-07b5-4aa5-9de2-dc094f085bfc" />
 
 **Question 9**
 ---
--- Paste Question 9 here
+-- 
+Write an SQL Query to add the attributes designation, net_salary, and dob to the Companies table with the following data types:
 
-```sql
--- Paste your SQL code below for Question 9
+
+designation as VARCHAR(50)
+net_salary as NUMBER
+dob as DATE
+
+
+
+---SQL
+```
+ALTER TABLE Companies ADD COLUMN designation varchar(50);
+ALTER TABLE Companies ADD COLUMN net_salary number;
+ALTER TABLE Companies ADD COLUMN dob date;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="1517" height="291" alt="Screenshot 2026-12-01 084301" src="https://github.com/user-attachments/assets/21c7229e-ee81-470b-b98c-7c8d27bf61fc" />
 
 **Question 10**
 ---
--- Paste Question 10 here
+--   
+Create a table named Invoices with the following constraints:
 
-```sql
--- Paste your SQL code below for Question 10
+
+InvoiceID as INTEGER should be the primary key.
+InvoiceDate as DATE.
+Amount as REAL should be greater than 0.
+DueDate as DATE should be greater than the InvoiceDate.
+OrderID as INTEGER should be a foreign key referencing Orders(OrderID).
+
+
+
+---SQL
+```
+CREATE TABLE Invoices (
+    InvoiceID INTEGER PRIMARY KEY,
+    InvoiceDate DATE,
+    Amount REAL CHECK (Amount > 0),
+    DueDate INTEGER CHECK (DueDate > InvoiceDate),
+    OrderID INTEGER,
+    FOREIGN KEY (OrderID) REFERENCES Orders(OrderID)
+);
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="1702" height="151" alt="Screenshot 2026-12-01 084348" src="https://github.com/user-attachments/assets/5c00a513-a30c-48ea-b036-e5e7f4916841" />
+
+
+Module 1 SEB grades
+
+<img width="973" height="52" alt="Screenshot 2026-12-01 084544" src="https://github.com/user-attachments/assets/0b391730-54a2-4a22-9116-1075dcfa23b5" />
 
 
 ## RESULT
