@@ -1,4 +1,4 @@
-# Experiment 3: DML Commands
+  # Experiment 3: DML Commands
 
 ## AIM
 To study and implement DML (Data Manipulation Language) commands.
@@ -47,123 +47,260 @@ SELECT column1, column2 FROM table_name WHERE condition;
 ```
 **Question 1**
 --
--- Paste Question 1 here
+-- 
+Write a SQL statement to Update the hire_date of employees in department 50 to 2024-01-24.
+
+
+Employees table
+
+
+---------------
+employee_id
+first_name
+last_name
+email
+phone_number
+hire_date
+job_id
+salary
+commission_pct
+manager_id
+department_id
+
+
+
 
 ```sql
--- Paste your SQL code below for Question 1
+UPDATE employees
+SET hire_date = '2024-01-24'
+WHERE department_id = 50;
 ```
 
 **Output:**
+<img width="1032" height="158" alt="Screenshot 2026-12-01 142450" src="https://github.com/user-attachments/assets/152958ac-c14d-46eb-a311-b394fbdf2aa3" />
 
-![Output1](output.png)
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+-- 
+Write a SQL statement to Increase the salary by 500 and email as 'updated' for employees with job ID 'SA_REP' and commission percentage greater than 0.15
+
+
+Employees table
+
+
+---------------
+employee_id
+first_name
+last_name
+email
+phone_number
+hire_date
+job_id
+salary
+commission_pct
+manager_id
+department_id
+
+
+
 
 ```sql
--- Paste your SQL code below for Question 2
+UPDATE employees
+SET salary = salary + 500,
+    email = 'updated'
+WHERE job_id = 'SA_REP'
+AND commission_pct > 0.15;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1510" height="366" alt="Screenshot 2026-12-01 142601" src="https://github.com/user-attachments/assets/c9287db4-c984-4c34-9848-f75250326ede" />
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+-- 
+Write a SQL statement to Update the address to '58 Lakeview, Magnolia' where supplier ID is 5 in the suppliers table.
+
+
+Suppliers Table 
+
+
+name               type
+-----------------  ---------------
+supplier_id        INT
+supplier_name      VARCHAR(100)
+contact_person     VARCHAR(100)
+phone_number       VARCHAR(20)
+email              VARCHAR(100)
+address            VARCHAR(250)
+
+
+
 
 ```sql
--- Paste your SQL code below for Question 3
+UPDATE suppliers
+SET address = '58 Lakeview, Magnolia'
+WHERE supplier_id = 5;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="1653" height="205" alt="Screenshot 2026-12-01 142659" src="https://github.com/user-attachments/assets/6be29bbb-18bc-4b34-a4bc-8f6d7583d24b" />
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+-- 
+Write a SQL statement to change salary of employee to 8000 whose Employee ID is 105, if the existing salary is less than 5000.
+
+
+Employees table
+
+
+---------------
+employee_id
+first_name
+last_name
+email
+phone_number
+hire_date
+job_id
+salary
+commission_pct
+manager_id
+department_id
+
+
+
 
 ```sql
--- Paste your SQL code below for Question 4
+UPDATE employees
+SET salary = 8000
+WHERE employee_id = 105
+AND salary < 5000;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="1558" height="125" alt="Screenshot 2026-12-01 142808" src="https://github.com/user-attachments/assets/5201591e-461f-4fdd-b5a3-9fa8b6b85b40" />
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+-- 
+Change the supplier name to upper case where contact person contains ' Singh' in suppliers table.
+
+
+name               type
+-----------------  ---------------
+supplier_id        INT
+supplier_name      VARCHAR(100)
+contact_person     VARCHAR(100)
+phone_number       VARCHAR(20)
+email              VARCHAR(100)
+address            VARCHAR(250)
+
+
+
 
 ```sql
--- Paste your SQL code below for Question 5
+UPDATE suppliers
+SET supplier_name = UPPER(supplier_name)
+WHERE contact_person LIKE '%Singh%';
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="1595" height="160" alt="Screenshot 2026-12-01 142918" src="https://github.com/user-attachments/assets/a3e79e43-afaf-4286-a48d-6d34de46e26c" />
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+-- 
+Write a SQL query to delete a doctor from Doctors table whos specialization is 'Cardiology'
+
+
 
 ```sql
--- Paste your SQL code below for Question 6
+DELETE FROM Doctors
+WHERE specialization = 'Cardiology';
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="1332" height="321" alt="Screenshot 2026-12-01 142958" src="https://github.com/user-attachments/assets/39824e3a-ce2d-4903-89c9-eac0b253bab5" />
+
 
 **Question 7**
 ---
--- Paste Question 7 here
+-- 
+Write a SQL query to Delete customers from 'customer' table where 'OPENING_AMT' is between 4000 and 6000.
 
 ```sql
--- Paste your SQL code below for Question 7
+DELETE FROM customer
+WHERE OPENING_AMT BETWEEN 4000 AND 6000;
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="1437" height="236" alt="Screenshot 2026-12-01 144003" src="https://github.com/user-attachments/assets/cc566b0e-6c2b-4859-81e8-f17bdfb91bac" />
+
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+-- 
+Write a SQL query to Delete All Doctors with a NULL Specialization
+
+
 
 ```sql
--- Paste your SQL code below for Question 8
+DELETE FROM Doctors
+WHERE specialization IS NULL;
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="717" height="532" alt="Screenshot 2026-12-01 143750" src="https://github.com/user-attachments/assets/ea19578a-a94c-415b-a823-3d6a1d1a1b63" />
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+-- 
+Write a SQL query to Delete All Doctors whose ID ranges from 2 to 4.
+
+
 
 ```sql
--- Paste your SQL code below for Question 9
+DELETE FROM Doctors
+WHERE doctor_id BETWEEN 2 AND 4;
 ```
 
 **Output:**
+<img width="955" height="592" alt="Screenshot 2026-12-01 143547" src="https://github.com/user-attachments/assets/68f93d9b-45c1-4985-be38-0cf108a3a9b2" />
 
-![Output9](output.png)
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+-- 
+Write a SQL query to Delete customers from 'customer' table where 'GRADE' is not equal to 3.
+
+
 
 ```sql
--- Paste your SQL code below for Question 10
+DELETE FROM customer
+WHERE GRADE != 3;
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="383" height="266" alt="Screenshot 2026-12-01 143706" src="https://github.com/user-attachments/assets/6f8af247-b5cc-4dfa-beff-ee57ee8432a3" />
+
+
 
 ## RESULT
 Thus, the SQL queries to implement DML commands have been executed successfully.
