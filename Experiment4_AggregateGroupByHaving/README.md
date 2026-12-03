@@ -203,52 +203,89 @@ FROM customer;
 **Question 7**
 ---
 
+Write a SQL query to find the shortest email address in the customer table?
+
+
+Table: customer
+
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT   
+city        TEXT
+email       TEXT
+phone       INTEGER
+
+
+
 ```sql
-
-
-
+SELECT name, email,
+       LENGTH(email) AS min_email_length
+FROM customer
+ORDER BY LENGTH(email)
+LIMIT 1;
 ```
 
 
 **Output:**
 
-![Output7](output.png)
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+
+Write the SQL query that achieves the grouping of data by age intervals using the expression (age/5)5, calculates the average age for each group, and excludes groups where the average age is not less than 24.
+
+
 
 ```sql
--- Paste your SQL code below for Question 8
+SELECT (age / 5) * 5 AS age_group,
+       AVG(age)
+FROM customer1
+GROUP BY age_group
+HAVING AVG(age) < 24;
 ```
 
 **Output:**
 
-![Output8](output.png)
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+
+Write a SQL query to identify the cities (addresses) where the average salary is greater than Rs. 5000, as per the "customer1" table.
+
+
 
 ```sql
--- Paste your SQL code below for Question 9
+SELECT address, AVG(salary)
+FROM customer1
+GROUP BY address
+HAVING AVG(salary) > 5000;
 ```
 
 **Output:**
 
-![Output9](output.png)
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+
+Write the SQL query that accomplishes the grouping of data by joining date (jdate), calculates the minimum work hours for each date, and excludes dates where the minimum work hour is not less than 10.
+
+
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT jdate, MIN(workhour)
+FROM employee1
+GROUP BY jdate
+HAVING MIN(workhour) < 10;
 ```
 
 **Output:**
 
-![Output10](output.png)
+
 
 
 ## RESULT
