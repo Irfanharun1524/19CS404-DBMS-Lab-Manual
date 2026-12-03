@@ -38,83 +38,177 @@ HAVING condition;
 
 **Question 1**
 --
--- Paste Question 1 here
+-- 
+Write SQL query to extract the email domain from each patient's email address and count the number of patients with the same email domain.
+
+
 
 ```sql
--- Paste your SQL code below for Question 1
+SELECT SUBSTR(Email, INSTR(Email, '@') + 1) AS EmailDomain,
+       COUNT(*) AS TotalPatients
+FROM Patients
+GROUP BY EmailDomain;
 ```
 
 **Output:**
 
-![Output1](output.png)
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+
+How many prescriptions were written by each doctor?
+
+
 
 ```sql
--- Paste your SQL code below for Question 2
+SELECT DoctorID,
+       COUNT(*) AS TotalPrescriptions
+FROM Prescriptions
+GROUP BY DoctorID
+ORDER BY DoctorID;
 ```
 
 **Output:**
 
-![Output2](output.png)
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+
+How many appointments are scheduled in each hour of the day?
+
+
+Sample table:Appointments Table
+
+
+name                              type
+--------------------          ----------
+AppointmentID               INTEGER
+PatientID                         INTEGER
+DoctorID                         INTEGER
+AppointmentDateTime   DATETIME
+Purpose                           TEXT
+Status                              TEXT     
+
+
+
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT strftime('%H', AppointmentDateTime) AS HourOfDay,
+       COUNT(*) AS TotalAppointments
+FROM Appointments
+GROUP BY HourOfDay
+ORDER BY HourOfDay;
 ```
 
 **Output:**
 
-![Output3](output.png)
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+
+Write a SQL query to find the average length of names for people living in Chennai?
+
+
+Table: customer
+
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT   
+city        TEXT
+email       TEXT
+phone       INTEGER
+
+
+
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT AVG(LENGTH(name)) AS avg_name_length
+FROM customer
+WHERE city = 'Chennai';
 ```
 
 **Output:**
 
-![Output4](output.png)
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+
+Write a SQL query to calculate total purchase amount of all orders. Return total purchase amount.
+
+
+Sample table: orders
+
+
+ord_no      purch_amt   ord_date    customer_id  salesman_id
+
+
+----------  ----------  ----------  -----------  -----------
+
+
+70001       150.5       2012-10-05  3005         5002
+
+
+70009       270.65      2012-09-10  3001         5005
+
+
+70002       65.26       2012-10-05  3002         5001
+
+
+
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT SUM(purch_amt) AS TOTAL
+FROM orders;
 ```
 
 **Output:**
 
-![Output5](output.png)
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+
+Write a SQL query to find the total number of unique cities in the customer table?
+
+
+Table: customer
+
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+city        TEXT
+email       TEXT
+phone       INTEGER
+
+
+
 
 ```sql
--- Paste your SQL code below for Question 6
+SELECT COUNT(DISTINCT city) AS unique_cities
+FROM customer;
 ```
 
 **Output:**
 
-![Output6](output.png)
+
 
 **Question 7**
 ---
--- Paste Question 7 here
 
 ```sql
--- Paste your SQL code below for Question 7
+
+
+
 ```
+
 
 **Output:**
 
