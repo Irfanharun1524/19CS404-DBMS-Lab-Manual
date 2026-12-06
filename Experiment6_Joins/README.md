@@ -54,22 +54,35 @@ ON table1.column = table2.column;
 
 **Question 1**
 --
--- Paste Question 1 here
+
+Write the SQL query that achieves the selection of the "name" column from the "salesman" table (aliased as "salesman_name") and the "cust_name" column from the "customer" table (aliased as "customer_name"), with a left join on the "salesman_id" column.
+
+
+Customer Table: (customer_id, cust_name, city, grade, salesman_id)
+
+
+Salesman Table: (salesman_id, name, city, commission)
+
+
+
 
 ```sql
--- Paste your SQL code below for Question 1
+
+
 ```
 
 **Output:**
 
-![Output1](output.png)
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+
+
 
 ```sql
--- Paste your SQL code below for Question 2
+
+
 ```
 
 **Output:**
