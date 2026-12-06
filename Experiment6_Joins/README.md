@@ -68,7 +68,6 @@ Salesman Table: (salesman_id, name, city, commission)
 
 ```sql
 
-
 ```
 
 **Output:**
