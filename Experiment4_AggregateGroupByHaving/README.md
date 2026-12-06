@@ -52,6 +52,8 @@ GROUP BY EmailDomain;
 
 **Output:**
 
+<img width="481" height="228" alt="Screenshot 2026-12-06 185139" src="https://github.com/user-attachments/assets/ae4ab6c4-5e3f-4cb5-a432-a18cc80bec3d" />
+
 
 
 **Question 2**
@@ -71,6 +73,7 @@ ORDER BY DoctorID;
 
 **Output:**
 
+<img width="538" height="546" alt="Screenshot 2026-12-06 185149" src="https://github.com/user-attachments/assets/d35c8bf3-ce1c-433d-b0ae-c0e8e1dd784a" />
 
 
 **Question 3**
@@ -104,6 +107,8 @@ ORDER BY HourOfDay;
 
 **Output:**
 
+<img width="537" height="375" alt="Screenshot 2026-12-06 185155" src="https://github.com/user-attachments/assets/4b658462-1632-4db9-92e2-7f81283bc016" />
+
 
 
 **Question 4**
@@ -133,6 +138,8 @@ WHERE city = 'Chennai';
 ```
 
 **Output:**
+
+<img width="928" height="550" alt="Screenshot 2026-12-06 185202" src="https://github.com/user-attachments/assets/87fb991d-c810-4190-a034-6e2aa88ea02a" />
 
 
 
@@ -169,6 +176,7 @@ FROM orders;
 
 **Output:**
 
+<img width="787" height="562" alt="Screenshot 2026-12-06 185210" src="https://github.com/user-attachments/assets/52b213c3-e9e7-4abb-9462-2ea94627a844" />
 
 
 **Question 6**
@@ -198,6 +206,7 @@ FROM customer;
 
 **Output:**
 
+<img width="895" height="560" alt="Screenshot 2026-12-06 185218" src="https://github.com/user-attachments/assets/0513ad25-e329-425c-90c9-b87c60f2e953" />
 
 
 **Question 7**
@@ -230,6 +239,7 @@ LIMIT 1;
 
 **Output:**
 
+<img width="1277" height="297" alt="Screenshot 2026-12-06 185231" src="https://github.com/user-attachments/assets/c53a91db-12e9-40cb-9863-0d8d3d0d1160" />
 
 
 **Question 8**
@@ -249,6 +259,7 @@ HAVING AVG(age) < 24;
 
 **Output:**
 
+<img width="706" height="300" alt="Screenshot 2026-12-06 185239" src="https://github.com/user-attachments/assets/f1efb4b8-5243-4420-bfe0-a2236700c5b1" />
 
 
 **Question 9**
@@ -267,6 +278,7 @@ HAVING AVG(salary) > 5000;
 
 **Output:**
 
+<img width="716" height="460" alt="Screenshot 2026-12-06 185245" src="https://github.com/user-attachments/assets/cc9ed996-bb43-4205-8032-85877cb4ea14" />
 
 
 **Question 10**
@@ -284,6 +296,8 @@ HAVING MIN(workhour) < 10;
 ```
 
 **Output:**
+
+<img width="757" height="468" alt="Screenshot 2026-12-06 185253" src="https://github.com/user-attachments/assets/9b4f4b51-bf95-4875-a6d3-e0aa5cc50bad" />
 
 
 
